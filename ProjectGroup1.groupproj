@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{98D4E721-50AF-4764-8FE3-EFAFB2C4385C}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="APIParceiro_Rad.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="C:\Users\ptost\OneDrive\Documentos\Embarcadero\Studio\Projects\EdValor.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="APIParceiro_Rad">
+        <MSBuild Projects="APIParceiro_Rad.dproj"/>
+    </Target>
+    <Target Name="APIParceiro_Rad:Clean">
+        <MSBuild Projects="APIParceiro_Rad.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="APIParceiro_Rad:Make">
+        <MSBuild Projects="APIParceiro_Rad.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="EdValor">
+        <MSBuild Projects="C:\Users\ptost\OneDrive\Documentos\Embarcadero\Studio\Projects\EdValor.dproj"/>
+    </Target>
+    <Target Name="EdValor:Clean">
+        <MSBuild Projects="C:\Users\ptost\OneDrive\Documentos\Embarcadero\Studio\Projects\EdValor.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="EdValor:Make">
+        <MSBuild Projects="C:\Users\ptost\OneDrive\Documentos\Embarcadero\Studio\Projects\EdValor.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="APIParceiro_Rad;EdValor"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="APIParceiro_Rad:Clean;EdValor:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="APIParceiro_Rad:Make;EdValor:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

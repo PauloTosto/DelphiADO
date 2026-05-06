@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testes>
+<sum>
+	<item>
+		<author>Andreano Lanusse</author>
+		<description>Teste criado para testar situaçao A</description>
+		<param1>1</param1>
+		<param2>1</param2>
+		<expected>2</expected>
+	</item>
+	<item>
+		<author>Pedro Alcantara</author>
+		<description>Teste criado para testar situaçao B</description>
+		<param1>2</param1>
+		<param2>1</param2>
+		<expected>3</expected>
+	</item>
+	<item>
+		<author>Pedro Alcantara</author>
+		<description>Teste criado para testar situaçao C</description>
+		<param1>1</param1>
+		<param2>2</param2>
+		<expected>3</expected>
+	</item>
+</sum>
+<subtract>
+	<item>
+		<author>Andreano Lanusse</author>
+		<description>Teste criado para testar situaçao -A</description>
+		<param1>1</param1>
+		<param2>1</param2>
+		<expected>0</expected>
+	</item>
+	<item>
+		<author>Pedro Alcantara</author>
+		<description>Teste criado para testar situaçao -B</description>
+		<param1>2</param1>
+		<param2>1</param2>
+		<expected>3</expected>
+	</item>
+	<item>
+		<author>Pedro Alcantara</author>
+		<description>Teste criado para testar situaçao -C</description>
+		<param1>1</param1>
+		<param2>2</param2>
+		<expected>3</expected>
+	</item>
+</subtract>
+<multiply>
+	<item>
+		<author>Andreano Lanusse</author>
+		<description>Teste criado para testar situaçao -A</description>
+		<param1>1</param1>
+		<param2>1</param2>
+		<expected>0</expected>
+	</item>
+	<item>
+		<author>Pedro Alcantara</author>
+		<description>Teste criado para testar situaçao -B</description>
+		<param1>2</param1>
+		<param2>1</param2>
+		<expected>3</expected>
+	</item>
+	<item>
+		<author>Pedro Alcantara</author>
+		<description>Teste criado para testar situaçao -C</description>
+		<param1>1</param1>
+		<param2>2</param2>
+		<expected>3</expected>
+	</item>
+</multiply>
+<divide>
+	<item>
+		<author>Andreano Lanusse</author>
+		<description>Teste criado para testar situaçao -A</description>
+		<param1>1</param1>
+		<param2>1</param2>
+		<expected>0</expected>
+	</item>
+	<item>
+		<author>Pedro Alcantara</author>
+		<description>Teste criado para testar situaçao -B</description>
+		<param1>2</param1>
+		<param2>1</param2>
+		<expected>3</expected>
+	</item>
+	<item>
+		<author>Pedro Alcantara</author>
+		<description>Teste criado para testar situaçao -C</description>
+		<param1>1</param1>
+		<param2>2</param2>
+		<expected>3</expected>
+	</item>
+</divide>
+</testes>

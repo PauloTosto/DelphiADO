@@ -1,0 +1,60 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{B50A105D-64E2-465D-B108-FD484D3CEF71}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="servidor\ProMySqlServer.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="cliente\ProMySqlCliente.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="Servidor_Service\ProServidor_Service.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="ProMySqlServer">
+			<MSBuild Projects="servidor\ProMySqlServer.dproj"/>
+		</Target>
+		<Target Name="ProMySqlServer:Clean">
+			<MSBuild Projects="servidor\ProMySqlServer.dproj" Targets="Clean"/>
+		</Target>
+		<Target Name="ProMySqlServer:Make">
+			<MSBuild Projects="servidor\ProMySqlServer.dproj" Targets="Make"/>
+		</Target>
+		<Target Name="ProMySqlCliente">
+			<MSBuild Projects="cliente\ProMySqlCliente.dproj"/>
+		</Target>
+		<Target Name="ProMySqlCliente:Clean">
+			<MSBuild Projects="cliente\ProMySqlCliente.dproj" Targets="Clean"/>
+		</Target>
+		<Target Name="ProMySqlCliente:Make">
+			<MSBuild Projects="cliente\ProMySqlCliente.dproj" Targets="Make"/>
+		</Target>
+		<Target Name="ProServidor_Service">
+			<MSBuild Projects="Servidor_Service\ProServidor_Service.dproj"/>
+		</Target>
+		<Target Name="ProServidor_Service:Clean">
+			<MSBuild Projects="Servidor_Service\ProServidor_Service.dproj" Targets="Clean"/>
+		</Target>
+		<Target Name="ProServidor_Service:Make">
+			<MSBuild Projects="Servidor_Service\ProServidor_Service.dproj" Targets="Make"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="ProMySqlServer;ProMySqlCliente;ProServidor_Service"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="ProMySqlServer:Clean;ProMySqlCliente:Clean;ProServidor_Service:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="ProMySqlServer:Make;ProMySqlCliente:Make;ProServidor_Service:Make"/>
+		</Target>
+		<Import Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')" Project="$(BDS)\Bin\CodeGear.Group.Targets"/>
+	</Project>

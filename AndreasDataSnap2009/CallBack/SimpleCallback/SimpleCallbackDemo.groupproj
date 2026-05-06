@@ -1,0 +1,48 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{60A1916C-BA71-4B40-A802-233C988A0863}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="CallbackServerDemoServer.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="CallbackClientDemo.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="CallbackServerDemoServer">
+			<MSBuild Projects="CallbackServerDemoServer.dproj"/>
+		</Target>
+		<Target Name="CallbackServerDemoServer:Clean">
+			<MSBuild Targets="Clean" Projects="CallbackServerDemoServer.dproj"/>
+		</Target>
+		<Target Name="CallbackServerDemoServer:Make">
+			<MSBuild Targets="Make" Projects="CallbackServerDemoServer.dproj"/>
+		</Target>
+		<Target Name="CallbackClientDemo">
+			<MSBuild Projects="CallbackClientDemo.dproj"/>
+		</Target>
+		<Target Name="CallbackClientDemo:Clean">
+			<MSBuild Targets="Clean" Projects="CallbackClientDemo.dproj"/>
+		</Target>
+		<Target Name="CallbackClientDemo:Make">
+			<MSBuild Targets="Make" Projects="CallbackClientDemo.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="CallbackServerDemoServer;CallbackClientDemo"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="CallbackServerDemoServer:Clean;CallbackClientDemo:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="CallbackServerDemoServer:Make;CallbackClientDemo:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>

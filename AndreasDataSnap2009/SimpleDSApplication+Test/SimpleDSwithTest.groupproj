@@ -1,0 +1,60 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{67588F5C-A880-42B5-B04B-F5BB2AEFE552}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="AppServer.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="AppClient.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="Test\AppClientTests.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="AppServer">
+			<MSBuild Projects="AppServer.dproj"/>
+		</Target>
+		<Target Name="AppServer:Clean">
+			<MSBuild Targets="Clean" Projects="AppServer.dproj"/>
+		</Target>
+		<Target Name="AppServer:Make">
+			<MSBuild Targets="Make" Projects="AppServer.dproj"/>
+		</Target>
+		<Target Name="AppClient">
+			<MSBuild Projects="AppClient.dproj"/>
+		</Target>
+		<Target Name="AppClient:Clean">
+			<MSBuild Targets="Clean" Projects="AppClient.dproj"/>
+		</Target>
+		<Target Name="AppClient:Make">
+			<MSBuild Targets="Make" Projects="AppClient.dproj"/>
+		</Target>
+		<Target Name="AppClientTests">
+			<MSBuild Projects="Test\AppClientTests.dproj"/>
+		</Target>
+		<Target Name="AppClientTests:Clean">
+			<MSBuild Targets="Clean" Projects="Test\AppClientTests.dproj"/>
+		</Target>
+		<Target Name="AppClientTests:Make">
+			<MSBuild Targets="Make" Projects="Test\AppClientTests.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="AppServer;AppClient;AppClientTests"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="AppServer:Clean;AppClient:Clean;AppClientTests:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="AppServer:Make;AppClient:Make;AppClientTests:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>

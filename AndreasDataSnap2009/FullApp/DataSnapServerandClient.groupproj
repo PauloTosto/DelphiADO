@@ -1,0 +1,72 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{0B2FDF1B-6D8F-40A7-A8F5-A213DE76D3C0}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="Server\MyDataSnapServer.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="Client\MyDataSnapClient.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="DSFilterEncrypt\DSEncryptFilter.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="Client\Test\MyDataSnapClientTests.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="MyDataSnapServer">
+			<MSBuild Projects="Server\MyDataSnapServer.dproj"/>
+		</Target>
+		<Target Name="MyDataSnapServer:Clean">
+			<MSBuild Targets="Clean" Projects="Server\MyDataSnapServer.dproj"/>
+		</Target>
+		<Target Name="MyDataSnapServer:Make">
+			<MSBuild Targets="Make" Projects="Server\MyDataSnapServer.dproj"/>
+		</Target>
+		<Target Name="MyDataSnapClient">
+			<MSBuild Projects="Client\MyDataSnapClient.dproj"/>
+		</Target>
+		<Target Name="MyDataSnapClient:Clean">
+			<MSBuild Targets="Clean" Projects="Client\MyDataSnapClient.dproj"/>
+		</Target>
+		<Target Name="MyDataSnapClient:Make">
+			<MSBuild Targets="Make" Projects="Client\MyDataSnapClient.dproj"/>
+		</Target>
+		<Target Name="DSEncryptFilter">
+			<MSBuild Projects="DSFilterEncrypt\DSEncryptFilter.dproj"/>
+		</Target>
+		<Target Name="DSEncryptFilter:Clean">
+			<MSBuild Targets="Clean" Projects="DSFilterEncrypt\DSEncryptFilter.dproj"/>
+		</Target>
+		<Target Name="DSEncryptFilter:Make">
+			<MSBuild Targets="Make" Projects="DSFilterEncrypt\DSEncryptFilter.dproj"/>
+		</Target>
+		<Target Name="MyDataSnapClientTests">
+			<MSBuild Projects="Client\Test\MyDataSnapClientTests.dproj"/>
+		</Target>
+		<Target Name="MyDataSnapClientTests:Clean">
+			<MSBuild Targets="Clean" Projects="Client\Test\MyDataSnapClientTests.dproj"/>
+		</Target>
+		<Target Name="MyDataSnapClientTests:Make">
+			<MSBuild Targets="Make" Projects="Client\Test\MyDataSnapClientTests.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="MyDataSnapServer;MyDataSnapClient;DSEncryptFilter;MyDataSnapClientTests"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="MyDataSnapServer:Clean;MyDataSnapClient:Clean;DSEncryptFilter:Clean;MyDataSnapClientTests:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="MyDataSnapServer:Make;MyDataSnapClient:Make;DSEncryptFilter:Make;MyDataSnapClientTests:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>

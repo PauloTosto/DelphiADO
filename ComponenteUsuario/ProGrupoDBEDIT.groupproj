@@ -1,0 +1,39 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{29CC1424-9DBA-4D1D-9632-38AB35693DAB}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="DBEdit.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="C:\Users\Paulo\Documents\Embarcadero\Studio\Projects\DBEdit.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="DBEdit">
+        <MSBuild Projects="C:\Users\Paulo\Documents\Embarcadero\Studio\Projects\DBEdit.dproj"/>
+    </Target>
+    <Target Name="DBEdit:Clean">
+        <MSBuild Projects="C:\Users\Paulo\Documents\Embarcadero\Studio\Projects\DBEdit.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DBEdit:Make">
+        <MSBuild Projects="C:\Users\Paulo\Documents\Embarcadero\Studio\Projects\DBEdit.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="DBEdit;DBEdit"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="DBEdit:Clean;DBEdit:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="DBEdit:Make;DBEdit:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

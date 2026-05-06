@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{656346D9-4656-40DA-A068-22D5425D4639}") = "ASPNETClient2010", "ASPNETClient2010.oxygene", "{9AF334BA-BB65-4E47-801E-D92CE606E15D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Default = Debug|Default
+		Release|Default = Release|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9AF334BA-BB65-4E47-801E-D92CE606E15D}.Debug|Default.ActiveCfg = Debug
+		{9AF334BA-BB65-4E47-801E-D92CE606E15D}.Debug|Default.Build.0 = Debug
+		{9AF334BA-BB65-4E47-801E-D92CE606E15D}.Release|Default.ActiveCfg = Release
+		{9AF334BA-BB65-4E47-801E-D92CE606E15D}.Release|Default.Build.0 = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{65E877B1-DEE1-4589-B186-83214EA2776D}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="APIParceiro_Rad.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="ServidorMySQL\Servidor_Service\ProServidor_Service.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="APIParceiro_Rad">
+        <MSBuild Projects="APIParceiro_Rad.dproj"/>
+    </Target>
+    <Target Name="APIParceiro_Rad:Clean">
+        <MSBuild Projects="APIParceiro_Rad.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="APIParceiro_Rad:Make">
+        <MSBuild Projects="APIParceiro_Rad.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ProServidor_Service">
+        <MSBuild Projects="ServidorMySQL\Servidor_Service\ProServidor_Service.dproj"/>
+    </Target>
+    <Target Name="ProServidor_Service:Clean">
+        <MSBuild Projects="ServidorMySQL\Servidor_Service\ProServidor_Service.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ProServidor_Service:Make">
+        <MSBuild Projects="ServidorMySQL\Servidor_Service\ProServidor_Service.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="APIParceiro_Rad;ProServidor_Service"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="APIParceiro_Rad:Clean;ProServidor_Service:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="APIParceiro_Rad:Make;ProServidor_Service:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

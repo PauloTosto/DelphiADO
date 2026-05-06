@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nodeSet version="1.0">
+  <view uin="qijwvvlxogl_v">
+    <property name="$defaultDiagram" value="true" />
+    <property name="$metaclass" value="Package Diagram" />
+    <property name="$name" value="default" />
+    <reference referencedUin="delphi:e_class:src:MyDataSnapClient:MainForm.TFrmMain">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="10,10,188,869" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.PageControl1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.TabSheet1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.TabSheet2" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DSCountry" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBGrid1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DSEmployee" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBGrid2" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Panel1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Button1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Button3" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Button2" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBNavigator1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBNavigator2" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Button4" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.LBDateTime" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.GroupBox1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.PageControl2" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.TBJobList" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.TabSheet4" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Label1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBEJobId" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DSJobs" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Label2" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBEdit2" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Label3" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBEdit3" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Label4" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBEdit4" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBGrid3" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Button5" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DBNavigator3" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.ApplyUpdates" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.TabSheet3" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.DSDepartament" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.BTGetDepartament" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Button8" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Memo1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Button6" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Label5" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.TabSheet5" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.TFrmMain.Button7" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.Button1Click(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.FormShow(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.Button2Click(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.Button3Click(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.Button4Click(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.Button5Click(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.ApplyUpdatesClick(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.BTGetDepartamentClick(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.Button8Click(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.Button6Click(System.TObject)" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:MainForm.TFrmMain.Button7Click(System.TObject)" />
+    </reference>
+    <reference referencedUin="delphi:e_class:src:MyDataSnapClient:MainForm.@unitclass">
+      <property name="$shortcutReference" value="true" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:MainForm.@unitclass.FrmMain" />
+      <reference referencedUin="delphi:l_ast:src:MyDataSnapClient:MainForm.@unitclass.FrmMain" />
+    </reference>
+  </view>
+</nodeSet>

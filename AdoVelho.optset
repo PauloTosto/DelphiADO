@@ -1,0 +1,26 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <BT_BuildType>Debug</BT_BuildType>
+        <DCC_DebugDCUs>true</DCC_DebugDCUs>
+        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
+        <VerInfo_Locale>1033</VerInfo_Locale>
+        <Debugger_SymbolSourcePath>C:\PROJ_2020\DELPHI6_ADO;$(Debugger_SymbolSourcePath)</Debugger_SymbolSourcePath>
+        <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+        <Debugger_IncludeSystemVars>true</Debugger_IncludeSystemVars>
+        <DCC_ShowGeneralMessages>true</DCC_ShowGeneralMessages>
+        <Debugger_CWD>C:\PROJ_2020\DELPHI6_ADO</Debugger_CWD>
+        <Debugger_DebugSourcePath>C:\PROJ_2020\DELPHI6_ADO;$(Debugger_DebugSourcePath)</Debugger_DebugSourcePath>
+        <VerInfo_Debug>true</VerInfo_Debug>
+        <DCC_UnitSearchPath>C:\Quickrep505;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_Namespace>C:\Quickrep505;$(DCC_Namespace)</DCC_Namespace>
+        <DCC_Define>MLSA;$(DCC_Define)</DCC_Define>
+    </PropertyGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>OptionSet</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality/>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+</Project>

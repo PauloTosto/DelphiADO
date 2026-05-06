@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nodeSet version="1.0">
+  <view uin="gktqngbm0ri_v">
+    <property name="$defaultDiagram" value="true" />
+    <property name="$metaclass" value="Package Diagram" />
+    <property name="$name" value="default" />
+    <reference referencedUin="design:view:::a2jmex22igj_v">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="10,10,85,143" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:Login.TFrmLogin" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:Login.@unitclass" />
+    </reference>
+    <reference referencedUin="design:view:::davsh3pvpmh_v">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="114,1,185,203" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DSClientProxy.TUserClient" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DSClientProxy.TEmployeeServerRDMClient" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DSClientProxy.TDSServerMethodsClient" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DSClientProxy.TDMMainServerModuleClient" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DSClientProxy.TLookupServerRDMClient" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DSClientProxy.@unitclass" />
+    </reference>
+    <reference referencedUin="design:view:::yrcfhk07qmn_v">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="318,1,265,1523" />
+    </reference>
+    <reference referencedUin="design:view:::tb68xopiwi_v">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="159,223,158,126" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:MyDataSnapClient.@unitclass" />
+    </reference>
+    <reference referencedUin="design:view:::09orgnzj7ii_v">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="621,1,141,158" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:RecError.TReconcileErrorForm" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:RecError.TFieldData" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:RecError.@unitclass" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:RecError.PFieldData" />
+    </reference>
+    <reference referencedUin="design:view:::c3mitsuv6sr_v">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="20,223,135,143" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DMClient.TDMClientContainer" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DMClient.@unitclass" />
+    </reference>
+    <reference referencedUin="design:view:::qijwvvlxogl_v">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="621,178,111,143" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:MainForm.TFrmMain" />
+      <reference referencedUin="delphi:e_class:src:MyDataSnapClient:MainForm.@unitclass" />
+    </reference>
+  </view>
+</nodeSet>

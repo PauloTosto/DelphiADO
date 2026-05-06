@@ -1,0 +1,48 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{A53A5D88-5C2E-4821-8563-ED33347CFBBA}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="ProOutroServer.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="Cliente\ProjCliente.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="ProOutroServer">
+			<MSBuild Projects="ProOutroServer.dproj"/>
+		</Target>
+		<Target Name="ProOutroServer:Clean">
+			<MSBuild Projects="ProOutroServer.dproj" Targets="Clean"/>
+		</Target>
+		<Target Name="ProOutroServer:Make">
+			<MSBuild Projects="ProOutroServer.dproj" Targets="Make"/>
+		</Target>
+		<Target Name="ProjCliente">
+			<MSBuild Projects="Cliente\ProjCliente.dproj"/>
+		</Target>
+		<Target Name="ProjCliente:Clean">
+			<MSBuild Projects="Cliente\ProjCliente.dproj" Targets="Clean"/>
+		</Target>
+		<Target Name="ProjCliente:Make">
+			<MSBuild Projects="Cliente\ProjCliente.dproj" Targets="Make"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="ProOutroServer;ProjCliente"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="ProOutroServer:Clean;ProjCliente:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="ProOutroServer:Make;ProjCliente:Make"/>
+		</Target>
+		<Import Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')" Project="$(BDS)\Bin\CodeGear.Group.Targets"/>
+	</Project>

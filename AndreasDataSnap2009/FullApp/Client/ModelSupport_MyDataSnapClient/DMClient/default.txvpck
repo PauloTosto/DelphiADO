@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<nodeSet version="1.0">
+  <view uin="c3mitsuv6sr_v">
+    <property name="$defaultDiagram" value="true" />
+    <property name="$metaclass" value="Package Diagram" />
+    <property name="$name" value="default" />
+    <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DMClient.TDMClientContainer">
+      <property name="$shortcutReference" value="true" />
+      <property name="bounds" value="40,40,290,329" />
+      <property name="location_set_by_user" value="True" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.ImageList1" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.ILLarte" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.MyBalloonHint" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSEmployee" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSCountry" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.DSPCEmployeeRDM" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.DSCMainServerModule" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSJobs" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSJobsJOBID" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSJobsJOBNAME" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSJobsDESCRIPTION" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSJobsJOBCMD" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.DSPLookupRDM" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSDepartament" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.TDMClientContainer.MyDSServer" />
+      <reference referencedUin="delphi:e_method:src:MyDataSnapClient:DMClient.TDMClientContainer.CDSJobsReconcileError(DBClient.TCustomClientDataSet,DBClient.EReconcileError,DB.TUpdateKind,ref@DBClient.TReconcileAction)" />
+    </reference>
+    <reference referencedUin="delphi:e_class:src:MyDataSnapClient:DMClient.@unitclass">
+      <property name="$shortcutReference" value="true" />
+      <reference referencedUin="delphi:e_field:src:MyDataSnapClient:DMClient.@unitclass.DMClientContainer" />
+      <reference referencedUin="delphi:l_ast:src:MyDataSnapClient:DMClient.@unitclass.DMClientContainer" />
+    </reference>
+  </view>
+</nodeSet>

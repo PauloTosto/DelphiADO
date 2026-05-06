@@ -1,0 +1,48 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{359E4478-27DE-4FDA-A74F-5E4759E233E2}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="DataSnapCallback_Server.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="DataSnapCallback_Client.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="DataSnapCallback_Server">
+			<MSBuild Projects="DataSnapCallback_Server.dproj"/>
+		</Target>
+		<Target Name="DataSnapCallback_Server:Clean">
+			<MSBuild Targets="Clean" Projects="DataSnapCallback_Server.dproj"/>
+		</Target>
+		<Target Name="DataSnapCallback_Server:Make">
+			<MSBuild Targets="Make" Projects="DataSnapCallback_Server.dproj"/>
+		</Target>
+		<Target Name="DataSnapCallback_Client">
+			<MSBuild Projects="DataSnapCallback_Client.dproj"/>
+		</Target>
+		<Target Name="DataSnapCallback_Client:Clean">
+			<MSBuild Targets="Clean" Projects="DataSnapCallback_Client.dproj"/>
+		</Target>
+		<Target Name="DataSnapCallback_Client:Make">
+			<MSBuild Targets="Make" Projects="DataSnapCallback_Client.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="DataSnapCallback_Server;DataSnapCallback_Client"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="DataSnapCallback_Server:Clean;DataSnapCallback_Client:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="DataSnapCallback_Server:Make;DataSnapCallback_Client:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>

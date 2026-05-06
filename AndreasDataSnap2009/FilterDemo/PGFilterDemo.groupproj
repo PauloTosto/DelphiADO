@@ -1,0 +1,60 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{203A998A-6C1B-4719-9F8B-7B7B71E31C80}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="DSFilterEncrypt\DSEncryptFilter.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="DSAppFilterinAction\DSFilter_Server.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="DSAppFilterinAction\DSFilter_Client.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="DSEncryptFilter">
+			<MSBuild Projects="DSFilterEncrypt\DSEncryptFilter.dproj"/>
+		</Target>
+		<Target Name="DSEncryptFilter:Clean">
+			<MSBuild Targets="Clean" Projects="DSFilterEncrypt\DSEncryptFilter.dproj"/>
+		</Target>
+		<Target Name="DSEncryptFilter:Make">
+			<MSBuild Targets="Make" Projects="DSFilterEncrypt\DSEncryptFilter.dproj"/>
+		</Target>
+		<Target Name="DSFilter_Server">
+			<MSBuild Projects="DSAppFilterinAction\DSFilter_Server.dproj"/>
+		</Target>
+		<Target Name="DSFilter_Server:Clean">
+			<MSBuild Targets="Clean" Projects="DSAppFilterinAction\DSFilter_Server.dproj"/>
+		</Target>
+		<Target Name="DSFilter_Server:Make">
+			<MSBuild Targets="Make" Projects="DSAppFilterinAction\DSFilter_Server.dproj"/>
+		</Target>
+		<Target Name="DSFilter_Client">
+			<MSBuild Projects="DSAppFilterinAction\DSFilter_Client.dproj"/>
+		</Target>
+		<Target Name="DSFilter_Client:Clean">
+			<MSBuild Targets="Clean" Projects="DSAppFilterinAction\DSFilter_Client.dproj"/>
+		</Target>
+		<Target Name="DSFilter_Client:Make">
+			<MSBuild Targets="Make" Projects="DSAppFilterinAction\DSFilter_Client.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="DSEncryptFilter;DSFilter_Server;DSFilter_Client"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="DSEncryptFilter:Clean;DSFilter_Server:Clean;DSFilter_Client:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="DSEncryptFilter:Make;DSFilter_Server:Make;DSFilter_Client:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>

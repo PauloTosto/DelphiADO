@@ -1,0 +1,1 @@
+<DATAPACKET Version="2.0"><METADATA><FIELDS><FIELD attrname="n" fieldtype="string" WIDTH="1"/><FIELD attrname="description" fieldtype="string" WIDTH="7"/><FIELD attrname="param1" fieldtype="string" WIDTH="1"/><FIELD attrname="param2" fieldtype="string" WIDTH="1"/><FIELD attrname="expected" fieldtype="string" WIDTH="1"/></FIELDS><PARAMS/></METADATA><ROWDATA/></DATAPACKET>

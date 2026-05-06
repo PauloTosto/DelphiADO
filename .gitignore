@@ -1,0 +1,49 @@
+# Compilados Delphi
+*.dcu
+*.dcp
+*.dcpil
+*.exe
+*.dll
+*.bpl
+*.bpi
+*.lib
+*.o
+*.obj
+*.rsm
+*.tds
+*.map
+*.drc
+*.identcache
+*.projdata
+*.tvsconfig
+*.dsk
+*.local
+*.stat
+
+# Backups e históricos do IDE
+*.~*
+__history/
+__recovery/
+*.bak
+
+# Pastas de saída
+Win32/
+Win64/
+OSX32/
+OSX64/
+Android/
+iOSDevice32/
+iOSDevice64/
+Debug/
+Release/
+
+# Arquivos de usuário (configurações pessoais do IDE)
+*.identcache
+*.tvsconfig
+
+# Modules / pacotes
+modules/
+
+# Arquivos do Windows
+Thumbs.db
+Desktop.ini

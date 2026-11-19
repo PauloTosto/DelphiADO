@@ -6,7 +6,7 @@ uses
   Windows, Messages, Classes, SysUtils, Graphics, Controls, StdCtrls, Forms,
   Dialogs, AdoInt, AdoDb, DB, DBXJSON, funcoes_server, classes_uti, // funcoes,
   metodoexposto, funcoes_trab_servidor, funcoes_uti_API,
-  funcoes_uti, System.DateUtils, Class_Thread; //
+  funcoes_uti, System.DateUtils, Class_Thread, funcoes; //
 // , funcoes,  DBFuncoes; funcoes_uti,
 
 //
@@ -1921,7 +1921,7 @@ begin
     // if (self.inicio < strtodate('01/01/2012')) then
     // result := ptRound((thoras * (tsal/240)),2)
     // else
-    result := ptRound((thoras * ((tsal / 220) * 2.0)), 2);
+    result := ptRound((thoras * ((tsal / DivisorHE(self.fim)) * 2.0)), 2);
   end;
 end;
 
@@ -1930,7 +1930,7 @@ begin
   if thoras = 0 then
     result := 0
   else
-    result := ptRound((thoras * ((tsal / 220) * 1.5)), 2);
+    result := ptRound((thoras * ((tsal / DivisorHE(self.fim)) * 1.5)), 2);
 end;
 
 function TAtualizaFolha_Cliente.Noturno_HExtra(thoras, tsal: double): double;
@@ -1938,7 +1938,7 @@ begin
   if thoras = 0 then
     result := 0
   else
-    result := ptRound((thoras * ((tsal / 220) * 2.25)), 2);
+    result := ptRound((thoras * ((tsal / DivisorHE(self.fim)) * 2.25)), 2);
 end;
 
 function TAtualizaFolha_Cliente.Calcule_HorasNoturna(tinicio, tfim: TDateTime;
@@ -2099,7 +2099,8 @@ begin
             begin
 
               if ((oponto.IndDomingo - 1) = j) and
-                (vet_Sabado.IndexOf(oCodigo.INDCod) <> -1) then
+                (vet_Sabado.IndexOf(oCodigo.INDCod) <> -1) and
+                (not SegundoDSRAtivo(dataponto + (j - 1))) then // EC 141/2026
               begin
                 DiaCodigo.Diarias := DiaCodigo.Diarias + (oCodigo.Diarias * 2);
                 if (FieldbyName('NOTURNO').asString = 'X') then

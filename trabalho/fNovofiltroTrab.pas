@@ -8,7 +8,7 @@ uses
   funcoes_check, ufuncoes,
   AdoInt, fPadraoOk,
   Data.SqlExpr, Class_Thread, ActiveX,
-  funcoes_trab_cliente, funcoes_server,
+  funcoes_trab_cliente, funcoes_server,funcoes,
   ntableAdo, funcoes_uti, DBXJSON, funcoes_novoSelecao, Adodb, variants,
   fThreadQueryAdo,
   fAtividade_CltPonto, fThreadAtividade, System.JSON,eventos_finan;
@@ -2053,6 +2053,9 @@ begin
       adoLista.fieldbyname('FI_ANTERIOR').AsBoolean := true;
     IF (trim(fieldbyname('DIA4').asString) = 'X') then
       adoLista.fieldbyname('DomingoTrab_Anterior').AsBoolean := true;
+    // EC 141/2026: sabado (DIA3) da semana anterior tambem e DSR a partir de 16/12/2026
+    IF (trim(fieldbyname('DIA3').asString) = 'X') and SegundoDSRAtivo(DataSemana - 5) then
+      adoLista.fieldbyname('DomingoTrab_Anterior').AsBoolean := true;
 
     if fieldbyname('TIPOMOV').asString = 'D' then
     begin
@@ -2206,9 +2209,10 @@ begin
           else
             adoLista.fieldbyname('FI_5_6_7').asInteger :=
               adoLista.fieldbyname('FI_5_6_7').asInteger + 1;
-        if (campo = 'DIA4') and (trim(oCodigo.INDCod) = 'R') then
+        // EC 141/2026: sabado (DIA3) passa a ser DSR a partir de 16/12/2026
+        if ((campo = 'DIA4') or ((campo = 'DIA3') and SegundoDSRAtivo(DataSemana + 2))) and (trim(oCodigo.INDCod) = 'R') then
           adoLista.fieldbyname('REMUN').AsBoolean := true;
-        if (campo = 'DIA4') and (trim(oCodigo.INDCod) = 'X') then
+        if ((campo = 'DIA4') or ((campo = 'DIA3') and SegundoDSRAtivo(DataSemana + 2))) and (trim(oCodigo.INDCod) = 'X') then
           adoLista.fieldbyname('DOMINGO_TRAB').AsBoolean := true;
       end;
     end
@@ -3196,7 +3200,9 @@ begin
       if oCodigo.Diarias > 0 then
       begin
 
+        // EC 141/2026: vet_sabado (meio-expediente) so vale no regime 6x1
         if ((oPonto_IndDomingo - 1) = j) and
+          (not SegundoDSRAtivo(DataSemana + (j - 1))) and
           (vet_sabado.IndexOf(oCodigo.INDCod) <> -1) then
         begin
           DiaCodigo.Diarias := DiaCodigo.Diarias + (oCodigo.Diarias * 2);
@@ -3250,7 +3256,9 @@ begin
         if DiaCodigo.Fim < DataSemana + (j - 1) then
           DiaCodigo.Fim := DataSemana + (j - 1);
 
-        if ((oPonto_IndDomingo - 1) = j) and (trim(oCodigo.INDCod) = 'X') then
+        // EC 141/2026: meio expediente do sabado so vale enquanto o sabado nao e o 2o DSR
+        if ((oPonto_IndDomingo - 1) = j) and (trim(oCodigo.INDCod) = 'X') and
+          (not SegundoDSRAtivo(DataSemana + (j - 1))) then
         begin
           DiaCodigo.Horas_Efetivas := DiaCodigo.Horas_Efetivas +
             (oCodigo.Horas_Efetivas / 2);

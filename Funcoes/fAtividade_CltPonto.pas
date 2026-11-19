@@ -1,7 +1,7 @@
 unit fAtividade_CltPonto;
 
 interface
-uses db,adodb,funcoes_trab_cliente,Classes,Sysutils;
+uses db,adodb,funcoes_trab_cliente,Classes,Sysutils,funcoes;
 
 type
  TDiaCodigoExt = Class(TOBJECT)
@@ -87,7 +87,8 @@ begin
           begin
 
             if ((oPonto_IndDomingo - 1) = j) and
-              (vet_sabado.IndexOf(oCodigo.INDCod) <> -1) then
+              (vet_sabado.IndexOf(oCodigo.INDCod) <> -1) and
+              (not SegundoDSRAtivo(dataSemana + (j - 1))) then // EC 141/2026
               begin
                 DiaCodigo.Diarias := DiaCodigo.Diarias + (oCodigo.Diarias * 2);
                 if (fieldbyname('NOTURNO').asString = 'X') then
@@ -135,6 +136,7 @@ begin
 
 
             if ((oPonto_IndDomingo - 1) = j) and (trim(oCodigo.INDCod) = 'X')
+              and (not SegundoDSRAtivo(dataSemana + (j - 1))) // EC 141/2026
             then
               begin
                 DiaCodigo.Horas_Efetivas := DiaCodigo.Horas_Efetivas +

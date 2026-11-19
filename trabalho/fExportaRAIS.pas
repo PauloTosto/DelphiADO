@@ -1188,7 +1188,13 @@ begin
           salariocontratual :=
             completezeros(tireosdecimais(trim(floattostrf(tsalbase, ffnumber,
             12, 2))), 9);
-          horassemanais := '44';
+          // EC 141/2026: horas semanais conforme data do fim do ano-base
+          if fim < EncodeDate(2026, 12, 16) then
+            horassemanais := '44'
+          else if fim < EncodeDate(2027, 12, 16) then
+            horassemanais := '42'
+          else
+            horassemanais := '40';
           vinculoempregaticio := '20'; // sempre 20 para mlsa
           if completezeros(copy(trim(FieldByName('categoria').AsString), 1, 2),
             2) <> '01' then

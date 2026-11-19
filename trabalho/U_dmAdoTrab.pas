@@ -9,7 +9,7 @@ uses
   Data.DB, Data.Win.ADODB, Dialogs, System.UITypes, Data.SqlExpr, Class_Thread,
   ActiveX,
   ntableAdo, funcoes_server, funcoes_uti, DBXJSON, funcoes_trab_cliente,
-  funcoes_check;
+  funcoes_check, funcoes;
 
 type
 
@@ -1046,6 +1046,9 @@ begin
         adoLista.FieldByName('FI_ANTERIOR').AsBoolean := true;
       IF (trim(FieldByName('DIA4').asString) = 'X') then
         adoLista.FieldByName('DomingoTrab_Anterior').AsBoolean := true;
+      // EC 141/2026: sabado (DIA3) da semana anterior tambem e DSR a partir de 16/12/2026
+      IF (trim(FieldByName('DIA3').asString) = 'X') and SegundoDSRAtivo(DataSemana - 5) then
+        adoLista.FieldByName('DomingoTrab_Anterior').AsBoolean := true;
 
       if FieldByName('TIPOMOV').asString = 'D' then
         begin
@@ -1197,9 +1200,10 @@ begin
                 else
                   adoLista.FieldByName('FI_5_6_7').asInteger :=
                     adoLista.FieldByName('FI_5_6_7').asInteger + 1;
-              if (campo = 'DIA4') and (trim(oCodigo.INDCod) = 'R') then
+              // EC 141/2026: sabado (DIA3) passa a ser DSR a partir de 16/12/2026
+              if ((campo = 'DIA4') or ((campo = 'DIA3') and SegundoDSRAtivo(DataSemana + 2))) and (trim(oCodigo.INDCod) = 'R') then
                 adoLista.FieldByName('REMUN').AsBoolean := true;
-              if (campo = 'DIA4') and (trim(oCodigo.INDCod) = 'X') then
+              if ((campo = 'DIA4') or ((campo = 'DIA3') and SegundoDSRAtivo(DataSemana + 2))) and (trim(oCodigo.INDCod) = 'X') then
                 adoLista.FieldByName('DOMINGO_TRAB').AsBoolean := true;
             end;
         end

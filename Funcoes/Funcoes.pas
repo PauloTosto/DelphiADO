@@ -240,6 +240,15 @@ end;
   end;
   }
 
+  // EC 141/2026 - helpers data-aware.
+  // Espelham dbo.fn_DivisorHorasExtras / dbo.fn_SegundoDSRAtivo no SQL
+  // e TDataControlTrabalho.DivisorHE / SegundoDSRAtivo no C# (ClassLibTrabalho).
+  // Manter as tres copias sincronizadas: mesmas datas, mesmos valores.
+  // Corte em 16/12/2026 (e 16/12/2027). O parametro e a data do DIA: no mes em que o
+  // divisor muda, horas de 1 a 15 usam o divisor anterior e as de 16 em diante o novo.
+  function DivisorHE(fim: TDateTime): double;
+  function SegundoDSRAtivo(fim: TDateTime): Boolean;
+
 implementation
 //uses DMTRABalho;
 
@@ -3740,5 +3749,25 @@ begin
 
 
 end;   }
+
+// =====================================================================
+// EC 141/2026 - helpers data-aware
+// =====================================================================
+function DivisorHE(fim: TDateTime): double;
+begin
+  if fim < EncodeDate(2011, 12, 1) then
+    result := 240.0
+  else if fim < EncodeDate(2026, 12, 16) then
+    result := 220.0
+  else if fim < EncodeDate(2027, 12, 16) then
+    result := 210.0
+  else
+    result := 200.0;
+end;
+
+function SegundoDSRAtivo(fim: TDateTime): Boolean;
+begin
+  result := fim >= EncodeDate(2026, 12, 16);
+end;
 
 end.

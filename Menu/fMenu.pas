@@ -382,7 +382,7 @@ uses  //selPar,
    SelFerias,   FCCParceiro,
   FSselOrdemParc, fDisponivel,
   //FselParcFis,
-  fcompara, fCompQuadras,
+  fcompara,
    fseldecimo, fAreas,
    // fQuadraSetor,
     //fprevprg,
@@ -416,7 +416,7 @@ uses  //selPar,
   FFiltroEstTransf, fcltCodig, facompanha_orc,fNFxml,fNMC,fFrmTriagem,
    FNewProd, fFiscal,  FExcel_Dbf,
     FNewProd_Rel, fBancoHoras,ffrmrastreamento,fcertificado,
-  FRastreaLote, fComplementoPrecoContrato,fsobra, fComplementoAjustesInternos,
+  fComplementoPrecoContrato,fsobra, fComplementoAjustesInternos,
   fTransferePlacon,FSaidaInsumosPonto, FExporta_Servidor_Setor_MOV,
   FImportaMov_Servidor_Setor, FExportaSoCadastro,
   FImportaCadastrais_Servidor_Setor, fBalancoNovo,fdiario, fFertilImportaExcel,
@@ -612,7 +612,7 @@ end;
 
 procedure TfrmMenu.ComparaGlebas1Click(Sender: TObject);
 begin
-  _OpenWindow(TF_CompQuadras, F_CompQuadras);
+  // 30/11/2026: tela retirada do projeto (usava TeeChart, que nao esta instalado no Delphi 10.4)
 
 end;
 
@@ -1251,7 +1251,7 @@ end;
 
 procedure TfrmMenu.QualificaLote1Click(Sender: TObject);
 begin
-    _OpenWindow(TFrmRastreaLote,FrmRastreaLote);
+  // 30/11/2026: tela retirada do projeto (usava TeeChart, que nao esta instalado no Delphi 10.4)
 end;
 
 procedure TfrmMenu.RainForestSetores1Click(Sender: TObject);

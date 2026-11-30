@@ -226,9 +226,6 @@
         <DCCReference Include="Producao\fFiltroNewProd.pas">
             <Form>frmFiltroNewProd</Form>
         </DCCReference>
-        <DCCReference Include="Producao\fCompQuadras.pas">
-            <Form>F_CompQuadras</Form>
-        </DCCReference>
         <DCCReference Include="Funcoes\ClassesDivs.pas"/>
         <DCCReference Include="Patrimonio\ffiltroArvSetores.pas">
             <Form>frmFiltroArvSetores</Form>
@@ -556,9 +553,6 @@
         <DCCReference Include="Almoxarifado\fform6.pas">
             <Form>Form6</Form>
         </DCCReference>
-        <DCCReference Include="Rastreabilidade\FRastreaLote.pas">
-            <Form>FrmRastreaLote</Form>
-        </DCCReference>
         <DCCReference Include="Producao\Eventos_Produto.pas"/>
         <DCCReference Include="Producao\fFrmCacauCortes.pas">
             <Form>FrmCortesCacau</Form>
@@ -579,7 +573,6 @@
         <DCCReference Include="Producao\FNewProd.pas">
             <Form>FrmNewProd</Form>
         </DCCReference>
-        <DCCReference Include="Rastreabilidade\Eventos_QualificaCacau.pas"/>
         <DCCReference Include="Rastreabilidade\fComplementoAjustesInternos.pas">
             <Form>frmAjustesInternos</Form>
         </DCCReference>

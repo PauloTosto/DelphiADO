@@ -221,6 +221,7 @@
       end
       object ComparaGlebas1: TMenuItem
         Caption = 'Compara Produ'#231#227'o'
+        Visible = False
         OnClick = ComparaGlebas1Click
       end
       object CacauClassificao1: TMenuItem
@@ -550,6 +551,7 @@
       end
       object QualificaLote1: TMenuItem
         Caption = 'Qualifica Lote'
+        Visible = False
         OnClick = QualificaLote1Click
       end
       object ajustesPeso: TMenuItem

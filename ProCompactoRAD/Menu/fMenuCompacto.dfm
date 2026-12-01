@@ -1,0 +1,521 @@
+object FrmMenuCompacto: TFrmMenuCompacto
+  Left = 0
+  Top = 0
+  Caption = 'FrmMenuCompacto'
+  ClientHeight = 395
+  ClientWidth = 826
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  FormStyle = fsMDIForm
+  Menu = MainMenu1
+  OldCreateOrder = False
+  WindowState = wsMaximized
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object SpeedButton1: TSpeedButton
+    Left = 7
+    Top = 378
+    Width = 1
+    Height = 1
+    Action = Inicial
+  end
+  object CoolBar1: TCoolBar
+    Left = 0
+    Top = 0
+    Width = 826
+    Height = 32
+    AutoSize = True
+    Bands = <
+      item
+        Control = ToolBar1
+        ImageIndex = -1
+        MinHeight = 28
+        Width = 820
+      end>
+    DockSite = True
+    object ToolBar1: TToolBar
+      Left = 11
+      Top = 0
+      Width = 114
+      Height = 28
+      Align = alNone
+      AutoSize = True
+      BorderWidth = 1
+      ButtonWidth = 50
+      Caption = 'Parceiros'
+      DragKind = dkDock
+      DragMode = dmAutomatic
+      EdgeBorders = [ebLeft, ebTop, ebRight, ebBottom]
+      EdgeInner = esNone
+      EdgeOuter = esRaised
+      Images = ImageList1
+      TabOrder = 0
+      object ToolButton1: TToolButton
+        Left = 0
+        Top = 0
+        Action = CadParc
+        ParentShowHint = False
+        ShowHint = True
+      end
+      object ToolButton2: TToolButton
+        Left = 50
+        Top = 0
+        Width = 8
+        Caption = 'ToolButton2'
+        ImageIndex = 2
+        Style = tbsSeparator
+      end
+      object ToolButton3: TToolButton
+        Left = 58
+        Top = 0
+        Action = Sair
+        ParentShowHint = False
+        ShowHint = True
+      end
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 383
+    Width = 826
+    Height = 12
+    Panels = <
+      item
+        Width = 520
+      end
+      item
+        Alignment = taCenter
+        Width = 50
+      end>
+  end
+  object MainMenu1: TMainMenu
+    Images = ImageList1
+    Left = 40
+    Top = 128
+    object Arquivo1: TMenuItem
+      Caption = '&Arquivos'
+      HelpContext = 400
+      Hint = 'Sa'#237'da do Sistema'
+      object Diretorios1: TMenuItem
+        Caption = '&Diretorios'
+        Visible = False
+      end
+      object Sair1: TMenuItem
+        Action = Sair
+      end
+    end
+    object Planejamento2: TMenuItem
+      Caption = '&Planejamento'
+      object Estrutura1: TMenuItem
+        Caption = '&Estrutura'
+        object EstruturaOrganizacional1: TMenuItem
+          Caption = '&Organiza'#231#227'o'
+          OnClick = EstruturaOrganizacional1Click
+        end
+        object CatalogodeCulturas1: TMenuItem
+          Caption = 'Ca&talogo de Culturas'
+          Visible = False
+        end
+        object reas1: TMenuItem
+          Caption = #193'reas'
+          Visible = False
+          object LancAreas: TMenuItem
+            Caption = '&Lan'#231'amentos'
+          end
+          object Manuteno1: TMenuItem
+            Caption = '&Manuten'#231#227'o'
+            Hint = 'Atualiza Rela'#231#227'o Quadras/Setor'
+            Visible = False
+          end
+        end
+        object Plantio1: TMenuItem
+          Caption = '&Cadastro Planta'#231#245'es '
+          Visible = False
+          object Lanamentos3: TMenuItem
+            Caption = '&Lan'#231'amentos'
+          end
+        end
+      end
+    end
+    object ParceriaAgrcola1: TMenuItem
+      Caption = '&Parcerias Agr'#237'cola'
+      HelpContext = 400
+      Hint = 'Cadastra e consulta de cadastro de parceiros'
+      Visible = False
+      object CadastroParceiros1: TMenuItem
+        Action = CadParc
+      end
+      object Partilha1: TMenuItem
+        Caption = '&Partilha '
+        Hint = 'Emite recibo de partilha.'
+      end
+      object ContaCorrenteParceiros1: TMenuItem
+        Caption = 'Conta Corrente Parceiros'
+      end
+      object UsoInsumoseServios1: TMenuItem
+        Caption = '&Insumos e Servi'#231'os'
+      end
+      object ResultadosGlebas1: TMenuItem
+        Caption = 'Resultados Glebas'
+      end
+    end
+    object Producao1: TMenuItem
+      Caption = 'Prod&u'#231#227'o'
+      Visible = False
+      object CatalogodeProdutos1: TMenuItem
+        Caption = '&Catalogo de Produtos'
+      end
+      object Lancamentos3: TMenuItem
+        Caption = '&Lancamentos'
+      end
+      object ComparaSafras1: TMenuItem
+        Caption = 'Compara Safras'
+      end
+      object ComparaGlebas1: TMenuItem
+        Caption = 'Compara Produ'#231#227'o'
+      end
+    end
+    object Trabalhos1: TMenuItem
+      Caption = '&Trabalhos'
+      object TrabalhadoresCLT1: TMenuItem
+        Caption = 'Tra&balhadores C.L.T.'
+        object Cadastro1: TMenuItem
+          Caption = '&Cadastro'
+          OnClick = Cadastro1Click
+        end
+        object Lancamentos2: TMenuItem
+          Caption = '&Lancamentos'
+          OnClick = Lancamentos2Click
+        end
+        object InsumosSemanais1: TMenuItem
+          Caption = '&Insumos Semanais'
+          OnClick = InsumosSemanais1Click
+        end
+        object atualizafolha: TMenuItem
+          Caption = '&Atualiza Folha'
+          Visible = False
+        end
+        object Relatorios2: TMenuItem
+          Caption = '&Relatorios'
+          Visible = False
+        end
+        object Frias2: TMenuItem
+          Caption = '&F'#233'rias'
+          Visible = False
+        end
+        object REscisa: TMenuItem
+          Caption = 'Re&scis'#244'es'
+          ShortCut = 16467
+          Visible = False
+        end
+        object DecimoTerceiro1: TMenuItem
+          Caption = '&Decimo Terceiro'
+          Visible = False
+        end
+        object EstatisticasTrabalho1: TMenuItem
+          Caption = '&Estatisticas Trabalho'
+          Visible = False
+          object Atualizar1: TMenuItem
+            Caption = 'Atualizar'
+          end
+          object ProdutividadePrticas1: TMenuItem
+            Caption = 'Produtividade Pr'#225'ticas'
+          end
+          object ProdutividadeTrabalhador1: TMenuItem
+            Caption = 'Produtividade Trabalhador'
+          end
+        end
+        object CliRelatorios1: TMenuItem
+          Caption = 'Cli_Relatorios'
+          Visible = False
+        end
+        object SEFIPExporta1: TMenuItem
+          Caption = 'SEFIP Exporta'
+          Visible = False
+        end
+      end
+      object TabelasEncargos1: TMenuItem
+        Caption = '&Encargos e Indices'
+        Visible = False
+      end
+      object Relatrios1: TMenuItem
+        Caption = '&Relat'#243'rios'
+        Visible = False
+        object RelatorioEconomico1: TMenuItem
+          Caption = 'Relatorio Economico'
+          Visible = False
+        end
+        object RelatorioRural1: TMenuItem
+          Caption = 'Relatorio &Rural'
+        end
+        object ComprasPeriodo1: TMenuItem
+          Caption = '&Compras Periodo'
+          Visible = False
+        end
+      end
+    end
+    object estoque1: TMenuItem
+      Caption = 'Almo&xarifado'
+      Visible = False
+      object CategoriasdeItemsdeEstoque1: TMenuItem
+        Caption = 'Categorias de &Materiais'
+      end
+      object cadastrodeItens1: TMenuItem
+        Caption = '&Cadastro de Itens'
+      end
+      object SaidasdoEstoque1: TMenuItem
+        Caption = '&Saida de Itens'
+      end
+      object EntradaItens1: TMenuItem
+        Caption = '&Entrada de Itens'
+        Hint = 'Entrada'
+      end
+      object TransfDepositos1: TMenuItem
+        Caption = '&Transf. Depositos'
+      end
+      object RelatrioDepsitos1: TMenuItem
+        Caption = '&Relat'#243'rio Dep'#243'sitos'
+      end
+    end
+    object Gerencial1: TMenuItem
+      Caption = '&Gerencial'
+      Visible = False
+      object Lanamentos1: TMenuItem
+        Caption = '&Lan'#231'amentos'
+      end
+      object ClassificaoLanamentos1: TMenuItem
+        Caption = 'Cla&ssifica'#231#227'o Gerencial'
+        object Estruturada1: TMenuItem
+          Caption = '&Cat'#225'logo '
+          Hint = 'Modelos e Eventos'
+        end
+        object EventosAtividades1: TMenuItem
+          Caption = '&Eventos/Atividades'
+        end
+        object Panorama1: TMenuItem
+          Caption = '&Panorama'
+        end
+        object iposdeMovimento1: TMenuItem
+          Caption = '&Tipos de Movimento'
+        end
+      end
+      object RelatrioGerencial1: TMenuItem
+        Caption = '&Relat'#243'rio CuboDecision'
+        Visible = False
+      end
+      object RelatorioEconomico2: TMenuItem
+        Caption = '&Relatorio Economico (Diretos)'
+        Visible = False
+      end
+      object RelEconomico20091: TMenuItem
+        Caption = 'Rel.&Economico 2009'
+      end
+    end
+    object Ferramentas1: TMenuItem
+      Caption = '&Ferramentas'
+      object Importa: TMenuItem
+        Caption = 'Importa'
+        Visible = False
+      end
+      object ExportaDados: TMenuItem
+        Caption = '&Exporta'
+        object DadosCadastrais1: TMenuItem
+          Caption = 'Dados &Cadastrais '
+        end
+        object DadosdeMovimento1: TMenuItem
+          Caption = 'Dados de &Movimento'
+          OnClick = DadosdeMovimento1Click
+        end
+      end
+    end
+  end
+  object Timer1: TTimer
+    Left = 344
+    Top = 104
+  end
+  object ApplicationEvents1: TApplicationEvents
+    Left = 232
+    Top = 184
+  end
+  object ImageList1: TImageList
+    Left = 264
+    Top = 88
+    Bitmap = {
+      494C0101020004000C0010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      0000000000003600000028000000400000001000000001002000000000000010
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      800000FFFF0000FFFF0000FFFF0000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000080800000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      80000000800000FFFF0000FFFF0000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000080
+      8000000000000080800000000000008080000000000000808000000000000080
+      8000000000000000000000000000000000000000000000000000000000000000
+      8000000080000000800000FFFF0000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000808000000000000000000000808000008080000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      800000008000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000C0C0C00000808000008080000080
+      8000008080000080800000808000008080000080800000000000008000000080
+      8000008080000000000000000000000000000000000000000000000000000000
+      800000008000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000FFFFFF0000808000008080000080
+      800000808000008080000080800000808000008080000080800000FFFF000000
+      00000080800000FFFF0000000000000000000000000000000000000000000000
+      800000008000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000FFFFFF0000808000008080000080
+      800000808000008080000080800000FFFF0000FFFF00000000000080800000FF
+      FF0000FFFF000000000000000000000000000000000000000000000000000000
+      800000008000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000FFFFFF00FFFFFF00008080000080
+      8000008080000080800000FFFF0000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF000000000000808000FFFFFF00000000000000000000000000000000000000
+      800000008000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000080000000FFFFFF00C0C0C00000FF
+      FF0000000000000000000080800000FFFF0000FFFF0000808000000000000080
+      80000080800000000000FFFFFF00800000000000000000000000000000000000
+      800000008000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000080000000FFFFFF00C0C0C00000FF
+      FF0000FFFF0000FFFF0000000000000000000000000000808000008080000080
+      800000808000FFFFFF00FFFFFF00800000000000000000000000000000000000
+      8000000080000000800000FFFF000000000000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000008000000080000000FFFFFF000000
+      000000FFFF0000FFFF0000808000008080000080800000FFFF0000FFFF0000FF
+      FF0000808000FFFFFF0080000000800000000000000000000000000000000000
+      800000008000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000008000000080000000000000000000
+      000000000000008080000080800000FFFF000080800000000000000000000000
+      0000FFFFFF008000000080000000800000000000000000000000000000000000
+      800000008000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000008000000080000000800000000000000000000000000000000000
+      8000FFFF0000000080000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000080000000800000000000000000000000000000000000
+      8000FFFF0000FFFF00000000000000FFFF0000FFFF0000FFFF0000FFFF0000FF
+      FF00000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000424D3E000000000000003E000000
+      2800000040000000100000000100010000000000800000000000000000000000
+      000000000000000000000000FFFFFF00FFFFC00700000000FF7FC00700000000
+      E00FC00700000000C00FC007000000000007C007000000000003C00700000000
+      0003C007000000000000C007000000000000C007000000000000C00700000000
+      0000C007000000000000C007000000000800C007000000007FF0C00700000000
+      FFFCC00700000000FFFEC0070000000000000000000000000000000000000000
+      000000000000}
+  end
+  object ActionPrincipal: TActionList
+    Images = ImageList1
+    Left = 336
+    Top = 32
+    object Sair: TAction
+      Category = 'Arquivo'
+      Caption = '&Sair'
+      HelpContext = 400
+      Hint = 'Sa'#237'da do sistema e retorno ao windows'
+      ImageIndex = 1
+      OnExecute = Sair1Click
+    end
+    object CadParc: TAction
+      Category = 'Parceira'
+      Caption = 'Cadastro/Parceiros'
+      Hint = 'Cadastra e consulta Parceiros'
+      ImageIndex = 0
+      OnExecute = CadParcExecute
+    end
+    object CadParceiros: TAction
+      Category = 'Parceira'
+      Caption = '&Cadastro Parceiros'
+    end
+    object Inicial: TAction
+      Category = 'Parceira'
+      Caption = 'Inicial'
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 56
+    Top = 144
+  end
+end

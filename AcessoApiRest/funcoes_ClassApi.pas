@@ -5,7 +5,7 @@ interface
 uses Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
   System.Classes, IPPeerClient, REST.Client, REST.Types,
   RequestApi, Vcl.StdCtrls, DBXJSON, System.JSON, DB, ADODB, API_ConstruaGrave,IdURI,
-  system.JSON.Readers;
+  system.JSON.Readers, System.NetEncoding;
 
 type
  DbfChangeProCompact = Class(TObject)
@@ -161,7 +161,7 @@ begin
      // ou atribuir ao corpo de uma requisição, etc.
 
     dmadofinan.RequestApi.RESTClient1.BaseURL := 'http://' + localhost +
-    '/api/SelectML/1?caminho_query='+JsonStr;
+    '/api/SelectML/1?caminho_query='+TNetEncoding.URL.Encode(JsonStr);
 
 
   //diretorio := ptEncodeDiretorio(diretorio);
@@ -225,7 +225,7 @@ begin
      // ou atribuir ao corpo de uma requisição, etc.
 
     dmadofinan.RequestApi.RESTClient1.BaseURL := 'http://' + localhost +
-    '/api/SelectML/Simples?caminho_query='+JsonStr;
+    '/api/SelectML/Simples?caminho_query='+TNetEncoding.URL.Encode(JsonStr);
 
 
   //diretorio := ptEncodeDiretorio(diretorio);
@@ -311,7 +311,7 @@ begin
      // ou atribuir ao corpo de uma requisição, etc.
 
     dmadofinan.RequestApi.RESTClient1.BaseURL := 'http://' + localhost +
-    '/api/SelectML?caminho_query='+JsonStr;
+    '/api/SelectML?caminho_query='+TNetEncoding.URL.Encode(JsonStr);
 
 
   //diretorio := ptEncodeDiretorio(diretorio);
@@ -1485,10 +1485,10 @@ begin
 
   if (ind = 9) then // inserir
     dmadofinan.RequestApi.RESTClient1.BaseURL := 'http://' + localhost +
-      '/api/SelectML/insere?caminho_query='+JsonStr
+      '/api/SelectML/insere?caminho_query='+TNetEncoding.URL.Encode(JsonStr)
   else
     dmadofinan.RequestApi.RESTClient1.BaseURL := 'http://' + localhost +
-      '/api/SelectML/edite?caminho_query='+JsonStr;
+      '/api/SelectML/edite?caminho_query='+TNetEncoding.URL.Encode(JsonStr);
 
    try
     dmadofinan.RequestApi.RESTClient1.ContentType := 'application/json';

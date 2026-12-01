@@ -109,7 +109,6 @@
         <DCCReference Include="..\classes_uti.pas"/>
         <DCCReference Include="..\fServidor_Ponto_Thread.pas"/>
         <DCCReference Include="..\Queries_Ponto.pas"/>
-        <DCCReference Include="..\..\AcessoApiRest\API_ConstruaGrave.pas"/>
         <DCCReference Include="..\funcoes_uti_servidor.pas"/>
         <DCCReference Include="ServerMethodsUnit1.pas">
             <Form>ServerMethods1</Form>

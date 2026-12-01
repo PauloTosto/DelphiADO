@@ -9,7 +9,6 @@ uses
   classes_uti in '..\classes_uti.pas',
   fServidor_Ponto_Thread in '..\fServidor_Ponto_Thread.pas',
   Queries_Ponto in '..\Queries_Ponto.pas',
-  API_ConstruaGrave in '..\..\AcessoApiRest\API_ConstruaGrave.pas',
   funcoes_uti_servidor in '..\funcoes_uti_servidor.pas',
   ServerMethodsUnit1 in 'ServerMethodsUnit1.pas' {ServerMethods1: TDSServerModule};
 

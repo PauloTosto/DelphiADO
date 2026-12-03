@@ -2616,8 +2616,12 @@ begin
           Last;
         end;
       end;
-      frmNovoFiltroTrab.dsTrabCad.DataSet := oTRabCad.Otable;
+      // Delphi 10.4: religar o dsTrabCad ao mesmo dataset ainda com os controles
+      // desligados (disableControls acima) dava "Grid index out of range" no
+      // DBGMestre quando a inclusao passava das linhas visiveis do grid.
       oTRabCad.Otable.enableControls;
+      if frmNovoFiltroTrab.dsTrabCad.DataSet <> oTRabCad.Otable then
+        frmNovoFiltroTrab.dsTrabCad.DataSet := oTRabCad.Otable;
       frmNovoFiltroTrab.dsTrabCad.DataSet.enableControls;
 
     end
